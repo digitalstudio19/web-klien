@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumah Makan Tes - Nasi Goreng Spesial Papua</title>
+  <style>
+    :root {
+      --primary: #C84B31;
+      --primary-dark: #A73822;
+      --accent: #E78200;
+      --bg: #FFFDF9;
+      --surface: #FFFFFF;
+      --text: #2D2D2D;
+      --text-muted: #5F5F5F;
+      --border: #F0E6DB;
+      --shadow: 0 4px 20px rgba(200, 75, 49, 0.08);
+      --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Container & Utilitas */
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #FDF1E8;
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      background-color: rgba(255, 253, 249, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background-color: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 0 80px;
+      background: linear-gradient(180deg, #FFF9F3 0%, var(--bg) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero-content h1 span {
+      color: var(--primary);
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-visual {
+      background: linear-gradient(145deg, #FBEFE7, #FDF7F2);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .dish-illustration {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 20px;
+      background: radial-gradient(circle, #E78200 10%, #C84B31 90%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 4rem;
+      box-shadow: 0 8px 24px rgba(200, 75, 49, 0.25);
+    }
+
+    .hero-card-meta {
+      background-color: var(--surface);
+      border-radius: 12px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+    }
+
+    .hero-card-meta div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-card-meta .meta-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card-meta .meta-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Tentang Section */
+    .section {
+      padding: 70px 0;
+    }
+
+    .about-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 30px;
+      box-shadow: var(--shadow);
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .features-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .feature-icon {
+      width: 32px;
+      height: 32px;
+      background-color: #FDF1E8;
+      color: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    /* Menu Section */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .menu-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .menu-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .menu-icon {
+      width: 50px;
+      height: 50px;
+      background-color: #FDF1E8;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .menu-title {
+      font-size: 1.25rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .menu-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Jam Operasional */
+    .hours-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .time-badge {
+      display: inline-block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      background-color: #FDF1E8;
+      padding: 10px 24px;
+      border-radius: 12px;
+      margin: 16px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .hours-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hours-details h4 {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .hours-details p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Lokasi & Pemesanan */
+    .service-card {
+      background: linear-gradient(135deg, #FFF6EE, var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      max-width: 650px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .service-info {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #2D2D2D;
+      color: #E0E0E0;
+      padding: 36px 0;
+      font-size: 0.9rem;
+      margin-top: 50px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: var(--surface);
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hours-details {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bagian Header & Navigasi -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        <div class="logo-icon">🍳</div>
+        <span>Rumah Makan Tes</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#operasional">Jam Buka</a></li>
+        <li><a href="#lokasi">Lokasi</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Bagian 1: Hero Section -->
+  <section class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge">📍 Papua, Indonesia</div>
+        <h1>Nikmati Kelezatan <span>Nasi Goreng</span> Spesial di Rumah Makan Tes</h1>
+        <p>Sajian hangat, gurih, dan siap memanjakan lidah Anda di Papua setiap hari dari pukul 06.00 hingga 21.00.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Lihat Menu</a>
+          <a href="#operasional" class="btn btn-secondary">Cek Jam Buka</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="dish-illustration">🍛</div>
+        <div class="hero-card-meta">
+          <div>
+            <span class="meta-title">Menu Utama</span>
+            <span class="meta-value">Nasi Goreng</span>
+          </div>
+          <div>
+            <span class="meta-title">Wilayah</span>
+            <span class="meta-value">Papua</span>
+          </div>
+          <div>
+            <span class="meta-title">Buka Setiap Hari</span>
+            <span class="meta-value">06.00 - 21.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian 2: Tentang Rumah Makan -->
+  <section class="section" id="tentang">
+    <div class="container">
+      <div class="text-center">
+        <div class="badge">Tentang Kami</div>
+        <h2 class="section-title">Dedikasi Rasa Hangat & Higienis</h2>
+        <p class="section-subtitle">Menghadirkan hidangan lezat dan segar untuk menemani momen santap Anda dari fajar hingga malam.</p>
+      </div>
+      <div class="about-card">
+        <p class="about-text">
+          Selamat datang di <strong>Rumah Makan Tes</strong>, rumah makan yang hadir untuk memberikan pengalaman bersantap yang nikmat dan ramah di tanah Papua. Kami fokus menyajikan hidangan nasi goreng dengan bumbu pilihan yang dimasak secara teliti agar menghasilkan cita rasa yang gurih, sedap, dan memuaskan.
+        </p>
+        <p class="about-text">
+          Baik untuk memulai aktivitas pagi maupun mengisi energi setelah seharian berkegiatan, hidangan kami senantiasa disajikan hangat dengan bahan-bahan yang dijaga kebersihannya.
+        </p>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon">✨</div>
+            <div>
+              <strong>Segar & Higienis</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Diolah dengan standar kebersihan terjaga.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">⏰</div>
+            <div>
+              <strong>Layanan Panjang</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Melayani sepanjang hari pukul 06.00 - 21.00.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian 3: Daftar Menu Spesial -->
+  <section class="section" id="menu" style="background-color: #FAF4EE;">
+    <div class="container">
+      <div class="text-center">
+        <div class="badge">Pilihan Menu</div>
+        <h2 class="section-title">Daftar Menu Spesial</h2>
+        <p class="section-subtitle">Sajian hidangan andalan kami yang diolah langsung saat Anda memesan.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div>
+            <div class="menu-header">
+              <div class="menu-icon">🍳</div>
+              <h3 class="menu-title">Nasi Goreng</h3>
+            </div>
+            <p class="menu-desc">
+              Menu andalan khas Rumah Makan Tes dengan aroma wajan yang menggugah selera, perpaduan bumbu rempah racikan sedap, dan tekstur nasi yang pulen pas. Disajikan hangat untuk santap pagi, siang, maupun malam.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian 4: Jam Operasional -->
+  <section class="section" id="operasional">
+    <div class="container">
+      <div class="text-center">
+        <div class="badge">Waktu Pelayanan</div>
+        <h2 class="section-title">Jam Operasional</h2>
+        <p class="section-subtitle">Kami siap melayani kebutuhan bersantap Anda setiap hari.</p>
+      </div>
+      <div class="hours-card">
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Buka Setiap Hari (Senin - Minggu)</p>
+        <div class="time-badge">06.00 - 21.00 WIT</div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Tepat untuk sarapan pagi sebelum beraktivitas, makan siang istirahat kerja, maupun makan malam santai.
+        </p>
+        <div class="hours-details">
+          <div>
+            <h4>Sarapan Pagi</h4>
+            <p>06.00 - 11.00</p>
+          </div>
+          <div>
+            <h4>Makan Siang</h4>
+            <p>11.00 - 15.00</p>
+          </div>
+          <div>
+            <h4>Makan Malam</h4>
+            <p>15.00 - 21.00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian 5: Lokasi & Layanan -->
+  <section class="section" id="lokasi" style="background-color: #FAF4EE;">
+    <div class="container">
+      <div class="text-center">
+        <div class="badge">Layanan Kunjungan</div>
+        <h2 class="section-title">Lokasi & Pemesanan</h2>
+        <p class="section-subtitle">Kunjungi rumah makan kami atau nikmati hidangan lezat langsung di tempat.</p>
+      </div>
+      <div class="service-card">
+        <h3>Melayani Santap di Tempat & Bungkus</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 8px;">
+          Silakan berkunjung langsung ke Rumah Makan Tes di wilayah Papua. Kami siap menyambut kehadiran Anda dengan pelayanan yang ramah dan cepat.
+        </p>
+        <div class="service-info">
+          <div class="info-pill">
+            <span>📍</span>
+            <span>Wilayah Layanan: Papua</span>
+          </div>
+          <div class="info-pill">
+            <span>🍽️</span>
+            <span>Layanan: Makan di Tempat (Dine-in) & Bawa Pulang (Takeaway)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian 6: Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-logo">Rumah Makan Tes</div>
+      <p style="max-width: 500px; color: #B0B0B0; font-size: 0.85rem;">
+        Menyajikan nasi goreng hangat dan lezat setiap hari di Papua mulai pukul 06.00 hingga 21.00.
+      </p>
+      <div style="border-top: 1px solid #444; width: 100%; max-width: 400px; margin-top: 10px; padding-top: 16px;">
+        <p style="color: #888888; font-size: 0.8rem;">
+          &copy; Rumah Makan Tes. Hak Cipta Dilindungi.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Penanganan Navigasi Seluler (Toggle Menu)
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', function () {
+      navLinks.classList.toggle('active');
+    });
+
+    // Menutup menu saat tautan diklik pada tampilan seluler
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
