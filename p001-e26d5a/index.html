@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumah Makan Tes - Spesialis Nasi Rendang & Ayam Bakar di Bekasi</title>
+  <style>
+    :root {
+      --utama: #D9534F;
+      --aksen: #F0AD4E;
+      --latar: #F9F9F9;
+      --teks: #333333;
+      --teks-lembut: #666666;
+      --putih: #FFFFFF;
+      --border: #E8E8E8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--teks);
+      background-color: var(--latar);
+      line-height: 1.6;
+    }
+
+    /* Header & Navigasi */
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--putih);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--utama);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      fill: var(--utama);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--teks);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--utama);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.25rem;
+    }
+
+    .menu-toggle svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--teks);
+    }
+
+    /* Container Umum */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--utama);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--teks-lembut);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Tombol */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-utama {
+      background-color: var(--utama);
+      color: var(--putih);
+      border: 2px solid var(--utama);
+    }
+
+    .btn-utama:hover {
+      background-color: #c4413d;
+      border-color: #c4413d;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--utama);
+      border: 2px solid var(--utama);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--utama);
+      color: var(--putih);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #fff5f5 0%, #fff9e6 100%);
+      padding: 5rem 0 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .badge-lokasi {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #ffe8e7;
+      color: var(--utama);
+      padding: 0.35rem 0.85rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      line-height: 1.25;
+      margin-bottom: 1.2rem;
+      color: #222222;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--teks-lembut);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Tentang Kami */
+    .about-card {
+      background: var(--putih);
+      border-radius: 12px;
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-card p {
+      font-size: 1.05rem;
+      color: var(--teks);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Menu Andalan */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .menu-card {
+      background: var(--putih);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .menu-visual {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fcedeb 0%, #fef3e3 100%);
+    }
+
+    .menu-visual svg {
+      width: 72px;
+      height: 72px;
+      fill: var(--utama);
+    }
+
+    .menu-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-tag {
+      align-self: flex-start;
+      background: #fff4e5;
+      color: #b56a00;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .menu-body h3 {
+      font-size: 1.35rem;
+      color: var(--teks);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-body p {
+      color: var(--teks-lembut);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Jam Operasional */
+    .jam-section {
+      background: var(--putih);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .jam-card {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--aksen);
+      border-radius: 8px;
+      padding: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .jam-icon {
+      background: #fff4e5;
+      color: var(--aksen);
+      padding: 1rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .jam-icon svg {
+      width: 36px;
+      height: 36px;
+      stroke: #d97706;
+    }
+
+    .jam-info h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+      color: var(--teks);
+    }
+
+    .jam-info .waktu {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--utama);
+    }
+
+    .jam-info .ket {
+      color: var(--teks-lembut);
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Lokasi & Kontak */
+    .lokasi-box {
+      background: var(--putih);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .lokasi-pin {
+      width: 50px;
+      height: 50px;
+      fill: var(--utama);
+      margin-bottom: 1rem;
+    }
+
+    .lokasi-box h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .lokasi-box p {
+      color: var(--teks-lembut);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .lokasi-badge {
+      display: inline-block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--utama);
+      background: #fdf2f2;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      border: 1px dashed var(--utama);
+    }
+
+    /* Footer */
+    footer {
+      background: #262626;
+      color: #ececec;
+      padding: 2.5rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+      color: #cccccc;
+    }
+
+    footer .brand-footer {
+      font-weight: 700;
+      color: var(--putih);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Responsif Mobile */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--putih);
+        border-bottom: 1px solid var(--border);
+        padding: 1.25rem 1.5rem;
+        gap: 1rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .jam-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+        <span>Rumah Makan Tes</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+        <svg fill="none" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#tentang" class="nav-link">Tentang</a></li>
+          <li><a href="#menu" class="nav-link">Menu Andalan</a></li>
+          <li><a href="#jam-buka" class="nav-link">Jam Operasional</a></li>
+          <li><a href="#lokasi" class="nav-link">Lokasi</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Bagian 1: Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="badge-lokasi">
+        <span>📍 Rumah Makan di Bekasi</span>
+      </div>
+      <h1>Nikmati Kelezatan Nasi Rendang &amp; Ayam Bakar Autentik di Bekasi</h1>
+      <p>Rumah Makan Tes menyajikan hidangan lezat dan higienis untuk keluarga Anda. Buka setiap hari pukul 08.00 - 21.00 WIB.</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-utama">Lihat Menu Andalan</a>
+        <a href="#lokasi" class="btn btn-outline">Kunjungi Kami</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian 2: Tentang Kami -->
+  <section id="tentang">
+    <div class="container">
+      <div class="section-title">
+        <h2>Tentang Kami</h2>
+        <p>Menghadirkan kenikmatan bersantap dengan rasa autentik yang selalu dirindukan.</p>
+      </div>
+      <div class="about-card">
+        <p>
+          Selamat datang di <strong>Rumah Makan Tes</strong>. Berlokasi di Bekasi, kami berdedikasi menyajikan sajian kuliner Nusantara dengan racikan bumbu khas pilihan. Setiap sajian kami dipersiapkan secara higienis untuk memastikan kepuasan cita rasa di setiap suapan.
+        </p>
+        <p>
+          Kami berkomitmen menjaga kualitas rasa dan kebersihan demi kenyamanan santap Anda beserta rekan kerja maupun keluarga tercinta.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian 3: Menu Andalan -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-title">
+        <h2>Menu Andalan</h2>
+        <p>Pilihan sajian istimewa yang dimasak dengan racikan bumbu rempah tradisional.</p>
+      </div>
+      <div class="menu-grid">
+        <!-- Menu 1 -->
+        <article class="menu-card">
+          <div class="menu-visual">
+            <svg viewBox="0 0 24 24">
+              <path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.48L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 3.64 2.43 6.34v7zm-8.06 0h1.66c.84 0 1.53-.64 1.63-1.48L15 5.05H1V3.1a2.1 2.1 0 0 1 2.1-2.1h3.8V5H5v17.99h5z"/>
+            </svg>
+          </div>
+          <div class="menu-body">
+            <div>
+              <span class="menu-tag">Favorit</span>
+              <h3>Nasi Rendang</h3>
+              <p>Sajian daging pilihan yang dimasak perlahan bersama bumbu rendang rempah autentik, menghasilkan tekstur empuk dan rasa gurih yang meresap sempurna disajikan bersama nasi hangat.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Menu 2 -->
+        <article class="menu-card">
+          <div class="menu-visual">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+          </div>
+          <div class="menu-body">
+            <div>
+              <span class="menu-tag">Spesial</span>
+              <h3>Ayam Bakar</h3>
+              <p>Potongan ayam dengan balutan bumbu marinasi khas, dipanggang merata hingga harum dengan perpaduan rasa manis, gurih, dan aroma bakaran yang menggugah selera.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian 4: Jam Operasional -->
+  <section id="jam-buka" class="jam-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Jam Operasional</h2>
+        <p>Kami siap melayani kebutuhan makan siang hingga makan malam Anda.</p>
+      </div>
+      <div class="jam-card">
+        <div class="jam-icon">
+          <svg fill="none" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+        </div>
+        <div class="jam-info">
+          <h3>Buka Setiap Hari</h3>
+          <div class="waktu">08.00 - 21.00 WIB</div>
+          <div class="ket">Kunjungi kami untuk santap di tempat maupun pesan bawa pulang.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian 5: Lokasi -->
+  <section id="lokasi">
+    <div class="container">
+      <div class="section-title">
+        <h2>Lokasi Kami</h2>
+        <p>Temukan kami dengan mudah di area Bekasi.</p>
+      </div>
+      <div class="lokasi-box">
+        <svg class="lokasi-pin" viewBox="0 0 24 24">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+        <h3>Rumah Makan Tes</h3>
+        <p>Siap menyajikan masakan hangat langsung dari dapur kami untuk warga Bekasi dan sekitarnya.</p>
+        <div class="lokasi-badge">
+          📍 Wilayah Bekasi
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian 6: Footer -->
+  <footer>
+    <div class="container">
+      <div class="brand-footer">Rumah Makan Tes</div>
+      <p>Penyaji Nasi Rendang dan Ayam Bakar di Bekasi</p>
+      <p>&copy; 2025 Rumah Makan Tes. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Penanganan Menu Navigasi Mobile
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    menuToggle.addEventListener('click', function() {
+      navMenu.classList.toggle('active');
+    });
+
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        navMenu.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
